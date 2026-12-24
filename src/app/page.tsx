@@ -73,7 +73,7 @@ export default function Home() {
           <figure className="merman-scale">
             <Image
               src="/studio/merman-scale.webp"
-              alt="Stanley Nwite standing beside Cry of a Merman. The canvas reaches almost to his shoulder and is wider than he is tall."
+              alt="Stanley Nwite standing beside Cry of a Merman. The canvas stands almost shoulder high."
               width={1111}
               height={975}
             />
