@@ -35,8 +35,6 @@ export type Work = {
   alt: string;
   width: number;
   height: number;
-  /** Drawn on white paper: blends into the page instead of sitting in a box. */
-  onPaper?: boolean;
 };
 
 export const works: Work[] = [
@@ -68,7 +66,6 @@ export const works: Work[] = [
     alt: "A woman in a vivid orange top and a patterned blue and orange headscarf looks steadily at the viewer, her skin drawn in graphite.",
     width: 1080,
     height: 1620,
-    onPaper: true,
   },
   {
     slug: "reformation",
@@ -124,7 +121,6 @@ export const works: Work[] = [
     alt: "A man pulls a floral cloth from his neck, half his face streaked with white and colour, Hebrew letters running across his chest.",
     width: 1146,
     height: 1289,
-    onPaper: true,
   },
   {
     slug: "rose-out-of-concrete",
@@ -159,12 +155,6 @@ export const getWork = (slug: string) => works.find((w) => w.slug === slug);
 export const priceOf = (w: Work) =>
   site.showPrices ? `US$${w.price.toLocaleString("en-US")}` : "Price on request";
 
-export const quote = {
-  text: "I needed a way to say what words failed to convey.",
-  source: "My Modern Met, January 2026",
-  url: "https://mymodernmet.com/stanley-ejike-nwite-hyperrealistic-drawings-interview/",
-};
-
 export type Recognition = { when: string; title: string; detail: string; url?: string };
 
 export const recognition: Recognition[] = [
@@ -183,7 +173,7 @@ export const recognition: Recognition[] = [
     when: "January 2026",
     title: "My Modern Met",
     detail: "Interview: Hyperrealistic Pencil Drawings Meditate Upon Black Identity and Heritage",
-    url: quote.url,
+    url: "https://mymodernmet.com/stanley-ejike-nwite-hyperrealistic-drawings-interview/",
   },
   {
     when: "Dec 2025 – Apr 2026",

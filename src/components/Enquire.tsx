@@ -70,7 +70,7 @@ export function Enquire({ work = "" }: { work?: string }) {
             <textarea name="message" rows={4} required />
           </label>
           <div className="wide submit">
-            <button type="submit" className="button light">
+            <button type="submit" className="button">
               Copy and open Instagram <Arrow />
             </button>
             <p>We’ll copy your message so you can paste it into the chat.</p>

@@ -13,10 +13,15 @@ Almost everything lives in **`src/content/site.ts`**:
 | Instagram handle and other social links | `site` |
 | Show or hide prices | `site.showPrices` |
 | Works (title, story, medium, size, price, award) | `works` |
-| Pull quote | `quote` |
 | Prizes, shows and press | `recognition` |
 
-The artist bio and process text are in `src/app/page.tsx`.
+The artist and process text are in `src/app/page.tsx`. Works appear in the room in the order they are listed.
+
+## The room
+
+`src/components/Room.tsx` pins the works and drives `src/components/dust.ts`, a small WebGL2 renderer that breaks each drawing into graphite dust and settles it as the next. Without WebGL, or with reduced motion switched on, the works are ordinary full-height sections.
+
+## Works
 
 ### Adding a work
 

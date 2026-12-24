@@ -1,49 +1,64 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useRef, useState } from "react";
+import { priceOf, works } from "@/content/site";
 
-const links = [
-  ["Works", "/#works"],
-  ["Process", "/#process"],
-  ["Artist", "/#artist"],
-  ["Recognition", "/#recognition"],
-];
-
-/** Sits over the hero at the top of the page, then returns as a solid bar whenever you scroll back up. */
+/** A quiet bar, and an index of every work so nobody has to scroll the room to find one. */
 export function Header() {
-  const [state, setState] = useState<"top" | "hidden" | "bar">("top");
+  const dialog = useRef<HTMLDialogElement>(null);
+  const [shown, setShown] = useState(0);
   const home = usePathname() === "/";
-
-  useEffect(() => {
-    let last = window.scrollY;
-    const onScroll = () => {
-      const y = window.scrollY;
-      if (y < 80) setState("top");
-      else if (Math.abs(y - last) > 6) setState(y < last ? "bar" : "hidden");
-      else return;
-      last = y;
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  const close = () => dialog.current?.close();
 
   return (
-    <header className={`header ${state}${home ? " over-hero" : ""}`}>
+    <header className={`header${home ? " at-home" : ""}`}>
       <Link href="/" className="brand">
         Stanley Nwite
       </Link>
       <nav aria-label="Main">
-        {links.map(([label, href]) => (
-          <Link key={href} href={href}>
-            {label}
-          </Link>
-        ))}
-        <a href="#enquire" className="nav-enquire">
-          Enquire
-        </a>
+        <button type="button" onClick={() => dialog.current?.showModal()}>
+          Index
+        </button>
+        <Link href="/#artist">Artist</Link>
+        <a href="#enquire">Enquire</a>
       </nav>
+
+      <dialog ref={dialog} className="index" aria-label="Index of works">
+        <button type="button" className="index-close" onClick={close}>
+          Close
+        </button>
+        <ul>
+          {works.map((w, i) => (
+            <li key={w.slug}>
+              <Link
+                href={`/works/${w.slug}`}
+                onClick={close}
+                onPointerEnter={() => setShown(i)}
+                onFocus={() => setShown(i)}
+              >
+                <strong>{w.title}</strong>
+                <span>{priceOf(w)}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <div className="index-preview" aria-hidden="true">
+          {works.map((w, i) => (
+            <Image
+              key={w.slug}
+              className={i === shown ? "on" : ""}
+              src={`/works/${w.slug}-sm.webp`}
+              alt=""
+              width={w.width}
+              height={w.height}
+              loading="lazy"
+            />
+          ))}
+        </div>
+      </dialog>
     </header>
   );
 }

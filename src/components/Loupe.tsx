@@ -32,7 +32,7 @@ export function Loupe({ work }: { work: Work }) {
   };
 
   return (
-    <div className={`loupe${work.onPaper ? " on-paper" : ""}`}>
+    <div className="loupe">
       <div
         ref={stage}
         className={`loupe-stage${on ? " active" : ""}`}

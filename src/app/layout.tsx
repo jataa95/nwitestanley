@@ -5,20 +5,11 @@ import { Footer } from "@/components/Footer";
 import { site } from "@/content/site";
 import "./globals.css";
 
-const archivo = localFont({
-  src: "../fonts/archivo.woff2",
-  variable: "--font-archivo",
-  weight: "100 900",
-  declarations: [{ prop: "font-stretch", value: "62% 125%" }],
-});
-
-const newsreader = localFont({
+const ysabeau = localFont({
   src: [
-    { path: "../fonts/newsreader.woff2", style: "normal", weight: "200 800" },
-    { path: "../fonts/newsreader-italic.woff2", style: "italic", weight: "200 800" },
+    { path: "../fonts/ysabeau.woff2", style: "normal", weight: "1 1000" },
   ],
-  variable: "--font-newsreader",
-  preload: false,
+  variable: "--font-ysabeau",
 });
 
 export const metadata: Metadata = {
@@ -32,11 +23,11 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image" },
 };
 
-export const viewport: Viewport = { themeColor: "#e9eae8" };
+export const viewport: Viewport = { themeColor: "#040404" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${archivo.variable} ${newsreader.variable}`}>
+    <html lang="en" className={ysabeau.variable}>
       <body>
         <a className="skip" href="#main">
           Skip to content
