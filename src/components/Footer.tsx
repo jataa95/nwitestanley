@@ -16,9 +16,11 @@ export function Footer() {
           <a href={site.instagram} target="_blank" rel="noreferrer">
             Instagram
           </a>
-          <a href={site.threads} target="_blank" rel="noreferrer">
-            Threads
-          </a>
+          {site.elsewhere.map((e) => (
+            <a key={e.label} href={e.url} target="_blank" rel="noreferrer">
+              {e.label}
+            </a>
+          ))}
         </nav>
         <p>
           © 2026 {site.fullName}. All works and images belong to the artist.

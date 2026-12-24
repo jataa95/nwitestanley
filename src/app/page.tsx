@@ -19,7 +19,7 @@ const jsonLd = {
   nationality: "Nigerian",
   description: site.description,
   url: site.url,
-  sameAs: [site.instagram, site.threads],
+  sameAs: [site.instagram, ...site.elsewhere.map((e) => e.url)],
   award: ["American Art Awards 2023, 1st place, Charcoal/Graphite – Figure"],
 };
 
@@ -29,7 +29,7 @@ export default function Home() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <Hero />
 
-      <section className="quote wrap" aria-label="In his words">
+      <section className="quote wrap" aria-label="In the artist’s words">
         <blockquote>
           <p>“{quote.text}”</p>
           <footer>
@@ -143,14 +143,25 @@ export default function Home() {
             An award-winning hyperrealism artist from Nigeria, making conceptual and symbolic works in graphite and
             charcoal that are collected internationally.
           </p>
+          <blockquote>
+            <p>
+              “My art explores Black identity and consciousness through large-scale, hyperrealistic drawings that
+              balance the spiritual with the confrontational. I aim for truth over comfort, asking jarring questions
+              that challenge the viewer.”
+            </p>
+            <p>
+              “I do not create from a place of knowing everything; I create because I refuse to ignore the things that
+              demand to be understood.”
+            </p>
+            <footer>
+              To{" "}
+              <a href={site.boldJourney} target="_blank" rel="noreferrer">
+                Bold Journey, August 2026
+              </a>
+            </footer>
+          </blockquote>
           <p>
-            Skin, water, cloth and beadwork are drawn until they could pass for a photograph. The realism is where the
-            work starts. What it carries is older and harder to hold: a priestess half lost to myth, a merman grieving
-            for the sea, a mother steadying her children, a man standing still under running water.
-          </p>
-          <p>
-            Most of the drawings stay in black and white. Colour arrives sparingly: a headscarf, an orange dress, a
-            stripe across a face.
+            Stanley is working on a new series and is open to collaborations with curators, collections and institutions.
           </p>
           <a className="text-link" href={site.instagram} target="_blank" rel="noreferrer">
             Follow {site.handle} on Instagram

@@ -10,7 +10,7 @@ Almost everything lives in **`src/content/site.ts`**:
 
 | What | Where |
 | --- | --- |
-| Instagram, Threads, handle | `site` |
+| Instagram handle and other social links | `site` |
 | Show or hide prices | `site.showPrices` |
 | Works (title, story, medium, size, price, award) | `works` |
 | Pull quote | `quote` |

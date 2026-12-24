@@ -11,7 +11,14 @@ export const site = {
     "Stanley Ejike Nwite is an award-winning Nigerian hyperrealism artist. Conceptual, symbolic drawings in graphite and charcoal, collected internationally.",
   instagram: "https://www.instagram.com/nwitestanley.art/",
   instagramDm: "https://ig.me/m/nwitestanley.art",
-  threads: "https://www.threads.com/@nwitestanley.art",
+  elsewhere: [
+    { label: "Threads", url: "https://www.threads.com/@nwitestanley.art" },
+    { label: "Facebook", url: "https://www.facebook.com/Nwitestanleyejike" },
+    { label: "LinkedIn", url: "https://www.linkedin.com/in/stanley-nwite" },
+    { label: "X", url: "https://x.com/Stanley_wings1" },
+    { label: "YouTube", url: "https://youtube.com/@nwitestanley" },
+  ],
+  boldJourney: "https://boldjourney.com/meet-stanley-nwite/",
   handle: "@nwitestanley.art",
   /** Set to false to replace every price with "Price on request". */
   showPrices: true,
@@ -170,7 +177,7 @@ export const recognition: Recognition[] = [
     when: "August 2026",
     title: "Bold Journey",
     detail: "Interview: Meet Stanley Nwite",
-    url: "https://boldjourney.com/meet-stanley-nwite",
+    url: site.boldJourney,
   },
   {
     when: "January 2026",
