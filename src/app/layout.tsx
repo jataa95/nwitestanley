@@ -28,7 +28,7 @@ export const viewport: Viewport = { themeColor: "#040404" };
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={ysabeau.variable}>
-      <body>
+      <body id="top">
         <a className="skip" href="#main">
           Skip to content
         </a>

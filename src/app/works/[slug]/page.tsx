@@ -4,7 +4,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Arrow } from "@/components/Arrow";
 import { Enquire } from "@/components/Enquire";
+import { Light } from "@/components/Light";
 import { Loupe } from "@/components/Loupe";
+import { Motion } from "@/components/Motion";
 import { getWork, priceOf, site, works } from "@/content/site";
 
 export const dynamicParams = false;
@@ -38,6 +40,7 @@ export default async function WorkPage({ params }: PageProps<"/works/[slug]">) {
 
   return (
     <>
+      <Motion />
       <article className="work-page wrap">
         <Loupe work={work} />
         <div className="work-info">
@@ -78,7 +81,9 @@ export default async function WorkPage({ params }: PageProps<"/works/[slug]">) {
       <Link href={`/works/${next.slug}`} className="next-work wrap">
         <span>
           Next work
-          <strong>{next.title}</strong>
+          <strong>
+            <Light>{next.title}</Light>
+          </strong>
         </span>
         <Image src={`/works/${next.slug}-sm.webp`} alt="" width={next.width} height={next.height} />
       </Link>

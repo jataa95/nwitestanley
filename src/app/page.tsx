@@ -1,8 +1,11 @@
 import Image from "next/image";
 import { Compare } from "@/components/Compare";
 import { Enquire } from "@/components/Enquire";
+import { Light } from "@/components/Light";
+import { Motion } from "@/components/Motion";
+import { Recognition } from "@/components/Recognition";
 import { Room } from "@/components/Room";
-import { recognition, site } from "@/content/site";
+import { site } from "@/content/site";
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -21,26 +24,32 @@ export default function Home() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <Motion />
       <Room />
 
       <section id="artist" className="voice wrap" aria-labelledby="artist-title">
-        <h2 id="artist-title">“I aim for truth over comfort.”</h2>
+        <h2 id="artist-title">
+          <Light>“I aim for truth over comfort.”</Light>
+        </h2>
         <div className="voice-body">
-          <figure>
-            <Image
+          <figure data-scrub className="lit">
+            <div className="lit-frame">
+              <Image
               src="/studio/merman-scale.webp"
               alt="Stanley Nwite standing beside Cry of a Merman. The canvas stands almost shoulder high."
               width={1111}
               height={975}
-            />
+              />
+            </div>
             <figcaption>With Cry of a Merman, 5.5 × 6.5 ft</figcaption>
           </figure>
           <div>
             <p className="lead">
-              {site.fullName} is an award-winning hyperrealism artist from Nigeria. The conceptual, symbolic works in
-              graphite and charcoal are collected internationally.
+              <Light>
+                {`${site.fullName} is an award-winning hyperrealism artist from Nigeria. The conceptual, symbolic works in graphite and charcoal are collected internationally.`}
+              </Light>
             </p>
-            <blockquote>
+            <blockquote data-in>
               <p>
                 “My art explores Black identity and consciousness through large-scale, hyperrealistic drawings that
                 balance the spiritual with the confrontational.”
@@ -63,8 +72,10 @@ export default function Home() {
       <section id="process" className="process wrap" aria-labelledby="process-title">
         <Compare />
         <div>
-          <h2 id="process-title">“Mastery is not rushed.”</h2>
-          <p>
+          <h2 id="process-title">
+            <Light>“Mastery is not rushed.”</Light>
+          </h2>
+          <p data-in>
             Pull the line across to watch The Oracle’s Priestess go from half-bare canvas to finished drawing. Each
             area is taken to its final tone before the next begins.
           </p>
@@ -72,24 +83,10 @@ export default function Home() {
       </section>
 
       <section id="recognition" className="recognition wrap" aria-labelledby="recognition-title">
-        <h2 id="recognition-title">Prizes, shows and press</h2>
-        <ul>
-          {recognition.map((r) => (
-            <li key={r.title}>
-              <h3>
-                {r.url ? (
-                  <a href={r.url} target="_blank" rel="noreferrer">
-                    {r.title}
-                  </a>
-                ) : (
-                  r.title
-                )}
-              </h3>
-              <p>{r.detail}</p>
-              <span>{r.when}</span>
-            </li>
-          ))}
-        </ul>
+        <h2 id="recognition-title">
+          <Light>Prizes, shows and press</Light>
+        </h2>
+        <Recognition />
       </section>
 
       <Enquire />

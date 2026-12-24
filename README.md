@@ -21,6 +21,10 @@ The artist and process text are in `src/app/page.tsx`. Works appear in the room 
 
 `src/components/Room.tsx` pins the works and drives `src/components/dust.ts`, a small WebGL2 renderer that breaks each drawing into graphite dust and settles it as the next. Without WebGL, or with reduced motion switched on, the works are ordinary full-height sections.
 
+## Motion
+
+`src/components/Motion.tsx` runs the scroll motion below the room. Put `data-scrub` on an element to give it `--p` (0 to 1) as it is scrolled in, `data-in` to reveal it once, or wrap a heading in `<Light>` to light it word by word. `DustName.tsx` is the footer name.
+
 ## Works
 
 ### Adding a work

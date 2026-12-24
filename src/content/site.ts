@@ -155,34 +155,39 @@ export const getWork = (slug: string) => works.find((w) => w.slug === slug);
 export const priceOf = (w: Work) =>
   site.showPrices ? `US$${w.price.toLocaleString("en-US")}` : "Price on request";
 
-export type Recognition = { when: string; title: string; detail: string; url?: string };
+export type Recognition = { when: string; title: string; detail: string; url?: string; image: string };
 
 export const recognition: Recognition[] = [
   {
     when: "2026",
     title: "Beautiful Bizarre Art Prize",
     detail: "Finalist, with The Oracle’s Priestess",
+    image: "/works/the-oracles-priestess-sm.webp",
   },
   {
     when: "August 2026",
     title: "Bold Journey",
     detail: "Interview: Meet Stanley Nwite",
+    image: "/studio/priestess-progress.webp",
     url: site.boldJourney,
   },
   {
     when: "January 2026",
     title: "My Modern Met",
     detail: "Interview: Hyperrealistic Pencil Drawings Meditate Upon Black Identity and Heritage",
+    image: "/works/introspection-sm.webp",
     url: "https://mymodernmet.com/stanley-ejike-nwite-hyperrealistic-drawings-interview/",
   },
   {
     when: "Dec 2025 – Apr 2026",
     title: "MEAM Hall",
     detail: "Group exhibition at the European Museum of Modern Art, Barcelona",
+    image: "/studio/meam-hall.webp",
   },
   {
     when: "2023",
     title: "American Art Awards",
     detail: "1st place, Charcoal/Graphite – Figure, for Cry of a Merman",
+    image: "/works/cry-of-a-merman-sm.webp",
   },
 ];

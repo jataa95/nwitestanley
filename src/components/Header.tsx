@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { priceOf, works } from "@/content/site";
 
 /** A quiet bar, and an index of every work so nobody has to scroll the room to find one. */
@@ -11,10 +11,27 @@ export function Header() {
   const dialog = useRef<HTMLDialogElement>(null);
   const [shown, setShown] = useState(0);
   const home = usePathname() === "/";
+  const [away, setAway] = useState(false);
+
+  // Below the room the menu steps aside while reading down, and returns on the way back up.
+  useEffect(() => {
+    let last = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      if (Math.abs(y - last) < 6) return;
+      const room = document.querySelector(".room");
+      const past = room ? room.getBoundingClientRect().bottom < window.innerHeight * 0.9 : y > 120;
+      setAway(past && y > last);
+      last = y;
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   const close = () => dialog.current?.close();
 
   return (
-    <header className={`header${home ? " at-home" : ""}`}>
+    <header className={`header${home ? " at-home" : ""}${away ? " away" : ""}`}>
       <Link href="/" className="brand">
         Stanley Nwite
       </Link>
